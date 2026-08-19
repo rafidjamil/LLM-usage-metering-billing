@@ -1,0 +1,10 @@
+version: "1.0"
+name: flyrank-capstone-metering-billing
+run: uvicorn main:app --reload --port 8000
+seed: python seed.py
+test: pytest
+base_url: http://localhost:8000
+endpoints:
+  meter: POST /generate
+  usage: GET /usage
+  webhook: POST /webhooks/stripe
